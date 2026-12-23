@@ -71,6 +71,21 @@ services:
       - pipeline-net
     entrypoint: ["tail", "-f", "/dev/null"]
 
+  streamlit:
+    image: python:3.11-slim
+    container_name: streamlit-dashboard
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./streamlit-app:/app
+    ports:
+      - "8501:8501"
+    networks:
+      - pipeline-net
+    command: >
+      bash -c "pip install --no-cache-dir -r requirements.txt &&
+      streamlit run app.py --server.port=8501 --server.address=0.0.0.0"
+
 networks:
   pipeline-net:
     driver: bridge

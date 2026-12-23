@@ -15,3 +15,5 @@ dbt_project/logs/
 # OS/editor junk
 .DS_Store
 Thumbs.db
+
+spark-app/checkpoints/

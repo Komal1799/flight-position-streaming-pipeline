@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_airport_congestion
+    columns:
+      - name: airport_code
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['JFK', 'LAX', 'ORD', 'ATL', 'DFW', 'DEN', 'SFO', 'SEA', 'MIA', 'BOS', 'LAS', 'PHX']
+      - name: aircraft_count
+        tests:
+          - not_null
+      - name: window_start
+        tests:
+          - not_null
+
+  - name: stg_aircraft_near_airport
+    columns:
+      - name: icao24
+        tests:
+          - not_null
+      - name: distance_km
+        tests:
+          - not_null

@@ -4,4 +4,5 @@ sources:
   - name: flight_pipeline_source
     schema: public
     tables:
-      - name: flight_aggregates
+      - name: airport_congestion
+      - name: aircraft_near_airport_raw
